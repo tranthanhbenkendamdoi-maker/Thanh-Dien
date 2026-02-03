@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nhận xét học sinh tiểu học</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>Nhận xét học sinh theo Thông tư 27</h1>
+        <p>Bộ sách Chân Trời Sáng Tạo</p>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>Thông tin đánh giá</h2>
+          <form method="post">
+            <div class="field">
+              <label for="student_name">Tên học sinh</label>
+              <input
+                type="text"
+                id="student_name"
+                name="student_name"
+                required
+                value="{{ form['student_name'] if form }}"
+              />
+            </div>
+
+            <div class="field">
+              <label for="class_level">Lớp</label>
+              <select id="class_level" name="class_level" required>
+                {% for level in ['1', '2', '3', '4', '5'] %}
+                <option value="{{ level }}" {% if form and form['class_level']==level %}selected{% endif %}>
+                  {{ level }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="subject">Môn học</label>
+              <select id="subject" name="subject" required>
+                {% for subject in [
+                  'Tiếng Việt',
+                  'Toán',
+                  'Tự nhiên và Xã hội',
+                  'Khoa học',
+                  'Lịch sử và Địa lí',
+                  'Âm nhạc',
+                  'Mĩ thuật',
+                  'Giáo dục thể chất',
+                  'Hoạt động trải nghiệm'
+                ] %}
+                <option value="{{ subject }}" {% if form and form['subject']==subject %}selected{% endif %}>
+                  {{ subject }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="evaluation_time">Thời điểm đánh giá</label>
+              <select id="evaluation_time" name="evaluation_time" required>
+                {% for time in [
+                  'Nhận xét thường xuyên',
+                  'Giữa học kì I',
+                  'Cuối học kì I',
+                  'Giữa học kì II',
+                  'Cuối năm học'
+                ] %}
+                <option value="{{ time }}" {% if form and form['evaluation_time']==time %}selected{% endif %}>
+                  {{ time }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="completion">Mức độ hoàn thành môn học</label>
+              <select id="completion" name="completion" required>
+                {% for level in ['Hoàn thành xuất sắc', 'Hoàn thành tốt', 'Hoàn thành', 'Chưa hoàn thành'] %}
+                <option value="{{ level }}" {% if form and form['completion']==level %}selected{% endif %}>
+                  {{ level }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Đánh giá năng lực</label>
+              <div class="checkbox-group">
+                {% for item in ['Tự phục vụ – tự quản', 'Giao tiếp – hợp tác', 'Giải quyết vấn đề – sáng tạo'] %}
+                <label>
+                  <input
+                    type="checkbox"
+                    name="competencies"
+                    value="{{ item }}"
+                    {% if form and item in form.getlist('competencies') %}checked{% endif %}
+                  />
+                  {{ item }}
+                </label>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Đánh giá phẩm chất</label>
+              <div class="checkbox-group">
+                {% for item in ['Chăm học', 'Trung thực', 'Trách nhiệm', 'Yêu thương – đoàn kết'] %}
+                <label>
+                  <input
+                    type="checkbox"
+                    name="qualities"
+                    value="{{ item }}"
+                    {% if form and item in form.getlist('qualities') %}checked{% endif %}
+                  />
+                  {{ item }}
+                </label>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="submit" name="action" value="generate">Sinh nhận xét</button>
+              <button type="submit" name="action" value="download" class="secondary">
+                Xuất file Word
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Kết quả nhận xét</h2>
+          {% if comments %}
+          <div class="result">
+            <h3>Nhận xét môn học</h3>
+            <p>Em {{ comments.subject_comment }}</p>
+
+            <h3>Nhận xét năng lực</h3>
+            <p>{{ 'Em ' + comments.competency_comment if comments.competency_comment else 'Chưa chọn nội dung.' }}</p>
+
+            <h3>Nhận xét phẩm chất</h3>
+            <p>{{ 'Em ' + comments.quality_comment if comments.quality_comment else 'Chưa chọn nội dung.' }}</p>
+
+            <h3>Nhận xét tổng hợp</h3>
+            <p id="full-comment">{{ comments.full_comment }}</p>
+
+            <div class="actions">
+              <button type="button" class="secondary" onclick="copyComment()">Sao chép nhanh</button>
+            </div>
+          </div>
+          {% else %}
+          <p class="hint">Điền thông tin bên trái để tạo nhận xét.</p>
+          {% endif %}
+        </section>
+      </main>
+    </div>
+
+    <script>
+      function copyComment() {
+        const text = document.getElementById("full-comment")?.innerText;
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(() => {
+          alert("Đã sao chép nhận xét!");
+        });
+      }
+    </script>
+  </body>
+</html>
