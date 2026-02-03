@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ứng dụng nhận xét Thông tư 27</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Bộ công cụ góp ý</p>
+        <h1>Ứng dụng nhận xét Thông tư 27</h1>
+        <p>
+          Tổng hợp phản hồi, theo dõi tiến độ góp ý và chia sẻ những đề xuất cải thiện cho Thông tư 27.
+        </p>
+      </div>
+      <div class="hero-card">
+        <h2>Chỉ số nhanh</h2>
+        <div class="stats">
+          <div>
+            <span id="total-count">0</span>
+            <p>Tổng nhận xét</p>
+          </div>
+          <div>
+            <span id="positive-count">0</span>
+            <p>Tích cực</p>
+          </div>
+          <div>
+            <span id="neutral-count">0</span>
+            <p>Trung lập</p>
+          </div>
+          <div>
+            <span id="negative-count">0</span>
+            <p>Quan ngại</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Gửi nhận xét mới</h2>
+        <form id="comment-form">
+          <div class="grid">
+            <label>
+              Họ tên
+              <input type="text" name="author" placeholder="Nguyễn Văn A" required />
+            </label>
+            <label>
+              Đơn vị
+              <input type="text" name="organization" placeholder="Trường THPT ABC" required />
+            </label>
+            <label>
+              Mục/Điều
+              <input type="text" name="section" placeholder="Điều 3 - Quy trình đánh giá" required />
+            </label>
+            <label>
+              Mức độ
+              <select name="sentiment" required>
+                <option value="positive">Tích cực</option>
+                <option value="neutral">Trung lập</option>
+                <option value="negative">Quan ngại</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Nội dung nhận xét
+            <textarea name="message" rows="4" placeholder="Mô tả nhận xét, đề xuất hoặc câu hỏi..." required></textarea>
+          </label>
+          <div class="actions">
+            <button type="submit">Gửi nhận xét</button>
+            <button type="button" class="ghost" id="reset-storage">Xoá tất cả</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Danh sách nhận xét</h2>
+            <p>Quản lý, lọc và tìm kiếm phản hồi theo mục tiêu góp ý.</p>
+          </div>
+          <div class="filters">
+            <input type="search" id="search-input" placeholder="Tìm theo từ khoá..." />
+            <select id="filter-section">
+              <option value="all">Tất cả mục/điều</option>
+            </select>
+            <select id="filter-sentiment">
+              <option value="all">Tất cả mức độ</option>
+              <option value="positive">Tích cực</option>
+              <option value="neutral">Trung lập</option>
+              <option value="negative">Quan ngại</option>
+            </select>
+          </div>
+        </div>
+        <div id="comment-list" class="comment-list"></div>
+      </section>
+
+      <section class="panel highlight">
+        <h2>Gợi ý triển khai góp ý</h2>
+        <ul>
+          <li>Ưu tiên các nhận xét về quy trình đánh giá, tiêu chí và hồ sơ theo từng cấp học.</li>
+          <li>Phân loại ý kiến theo mức độ và mục/điều để tổng hợp thành báo cáo gửi cơ quan quản lý.</li>
+          <li>Sử dụng dữ liệu nhận xét để tổ chức hội thảo trao đổi trước khi gửi góp ý chính thức.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ứng dụng mẫu phục vụ tổng hợp nhận xét Thông tư 27 &mdash; có thể tuỳ biến theo nhu cầu đơn vị.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
